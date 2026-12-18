@@ -1,11 +1,16 @@
-# Render blueprint: the game server as a Docker web service built from this repository.
+# Exported from Render on 2026-12-18T14:58:18Z
+version: "1"
 services:
-  - type: web
-    name: rostam-game-server
-    runtime: docker
-    dockerfilePath: ./Dockerfile
-    plan: free
-    healthCheckPath: /
-    envVars:
-      - key: PORT
-        value: "10000"
+- type: web
+  name: rostam-game-server-6uue
+  runtime: docker
+  repo: https://github.com/nftfund2025/serverless
+  plan: free
+  envVars:
+  - key: PORT
+    sync: false
+  region: oregon
+  healthCheckPath: /
+  dockerContext: .
+  dockerfilePath: ./Dockerfile
+  autoDeployTrigger: commit
