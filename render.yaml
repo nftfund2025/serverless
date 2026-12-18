@@ -1,0 +1,11 @@
+# Render blueprint: the game server as a Docker web service built from this repository.
+services:
+  - type: web
+    name: rostam-game-server
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: "10000"
